@@ -19,8 +19,6 @@ final class LandingController extends Controller
      */
     public function index()
     {
-        return response()
-            ->setStatusCode(200)
-            ->setBody('CMS runtime online.');
+        return view('landing');
     }
 }

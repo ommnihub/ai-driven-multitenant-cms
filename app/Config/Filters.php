@@ -74,7 +74,6 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
-            'tenant',  // Tenant resolution
             // 'honeypot',
             // 'csrf',
             // 'invalidchars',

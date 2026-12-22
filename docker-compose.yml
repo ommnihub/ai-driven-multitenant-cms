@@ -12,6 +12,7 @@ services:
       - /var/www/html/vendor
     environment:
       - APP_ENV=development
+      - CI_ENVIRONMENT=development
     depends_on:
       - db
 

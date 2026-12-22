@@ -5,6 +5,7 @@ FROM php:8.1-apache
 RUN apt-get update && apt-get install -y \
     git \
     curl \
+    libicu-dev \
     libpng-dev \
     libonig-dev \
     libxml2-dev \
@@ -18,7 +19,7 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions
-RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip
+RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip intl
 
 # Get latest Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -46,6 +47,11 @@ RUN chown -R www-data:www-data /var/www/html/writable
 
 # Expose port 80
 EXPOSE 80
+
+# Serve the CodeIgniter public directory
+RUN sed -ri 's!/var/www/html! /var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
+    && sed -ri 's!<Directory /var/www/>!<Directory /var/www/>!g' /etc/apache2/apache2.conf \
+    && a2enmod rewrite
 
 # Start Apache
 CMD ["apache2-foreground"]
